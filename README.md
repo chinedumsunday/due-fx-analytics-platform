@@ -18,7 +18,7 @@
 - **Customer churn** as users switch to competitors with tighter, more responsive pricing
 - **Manual bottleneck**: the Director of Pricing sets rates by hand, which can't scale with transaction growth
 
-This platform replaces guesswork with data — delivering a daily-refreshed view of official vs. parallel market rates, corridor-level transaction patterns, and pipeline health.
+This platform replaces guesswork with data — it was built to deliver a daily-refreshed view of official vs. parallel market rates, corridor-level transaction patterns, and pipeline health. It is not running now: the warehouse was last built on 16 September 2026.
 
 ---
 
@@ -74,7 +74,7 @@ parallel market.
 | Layer | Technology |
 |---|---|
 | Orchestration | Apache Airflow |
-| Ingestion | Python (requests, BeautifulSoup, psycopg2) |
+| Ingestion | Python (requests, psycopg2) |
 | Storage | Google Cloud Storage (raw), BigQuery (warehouse) |
 | Transformation | dbt (dbt-bigquery) |
 | BI / Serving | Metabase |
@@ -112,7 +112,7 @@ Infrastructure provisioned in GCP project `due-fx-analytics`, region `us-central
 | Source | Method | Freshness Target |
 |---|---|---|
 | Central Bank of Nigeria (CBN) | REST API | ≤ 24 hours |
-| Parallel Market Aggregator | HTML scraping | ≤ 2 hours |
+| Parallel Market Aggregator | JSON API (each response includes the 7 most recent days with a published rate) | ≤ 2 hours |
 | Internal Operational DB | PostgreSQL incremental extraction (watermark-based)| ≤ 2 hours |
 
 ---
@@ -135,14 +135,14 @@ Infrastructure provisioned in GCP project `due-fx-analytics`, region `us-central
 
 ## Build Roadmap
 
-This was an 11-day build. Every stage is complete.
+This was an 11-day build. The initial build is complete. [Known limitations](#known-limitations) lists the gaps found since.
 
 | Day | Focus | Status |
 |---|---|---|
 | 1 | Repo scaffolding, project charter, architecture design | ✅ Done |
 | 2 | Data generator — PostgreSQL transaction simulator | ✅ Done |
 | 3 | CBN ingestion pipeline (Airflow DAG) | ✅ Done |
-| 4 | Parallel market scraper + rate reconciliation | ✅ Done |
+| 4 | Parallel market ingestion (JSON API) + rate reconciliation | ✅ Done |
 | 5 | GCS raw layer + BigQuery landing zone | ✅ Done |
 | 6 | dbt staging models + tests | ✅ Done |
 | 7 | dbt mart models (facts + dimensions) | ✅ Done |
@@ -175,7 +175,7 @@ Infrastructure budget: **< $50 / month** using GCP free tier + minimal chargeabl
 ## Known limitations
 
 - **Missed extraction windows are not backfilled.** 1,335 of 100,640 transaction IDs (1.3%) are absent from the 16 September 2026 build. The pattern is consistent with missed windows, but the run logs haven't been checked.
-- **A rebuild now would empty the fact tables.** Raw files are the only input to a dbt rebuild and are no longer available, so rebuilding now would empty the fact tables.
+- **A rebuild now would empty the fact tables.** Raw files are the only input to a dbt rebuild and are no longer available, so rebuilding now would empty every table built from them: both fact tables, mart_corridor_daily, dim_user and dim_corridor.
 - **`dim_date` starts in 2025.** 16,902 older CBN rates have no matching date, and no test covers this.
 - **Planned fixes:** resume from the last successful watermark, reconcile source and warehouse counts, keep raw files longer, and extend and test `dim_date`.
 

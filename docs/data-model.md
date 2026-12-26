@@ -43,7 +43,7 @@ This document defines the dimensional model for the Due FX Analytics warehouse. 
 
 ### `fact_fx_rate`
 
-**Grain:** Grain: Each row represents one rate observation — every CBN publish and every parallel market scrape inserts a row.
+**Grain:** One row per rate source, currency and rate date. CBN rows come from each publish; parallel market rows come from the `history` array in each API response, deduplicated by currency and date.
 
 **Foreign Keys:** 
 - `corridor_sk` → `dim_corridor`
