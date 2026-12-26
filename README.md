@@ -1,16 +1,18 @@
 # Due FX Analytics Platform
 
-> End-to-end data platform for a Nigerian remittance startup — ingesting FX rates, modeling a dimensional warehouse, and serving role-specific analytics dashboards to pricing, operations, and executive stakeholders.
+> End-to-end data platform for a simulated Nigerian remittance startup — ingesting FX rates, modeling a dimensional warehouse, and serving role-specific analytics dashboards to pricing, operations, and executive stakeholders.
 
-![Status](https://img.shields.io/badge/status-in%20development-yellow)
+![Status](https://img.shields.io/badge/status-complete-brightgreen)
 ![Stack](https://img.shields.io/badge/stack-Airflow%20%7C%20dbt%20%7C%20BigQuery%20%7C%20Metabase-blue)
 ![Budget](https://img.shields.io/badge/infra%20budget-%3C%20%2450%2Fmo-green)
 
 ---
 
+> **Note:** Due is a simulated company built for this portfolio project. Its transactions, users and business figures are generated. The FX rates come from real sources (CBN and a parallel market aggregator).
+
 ## The Problem
 
-**Due** is a Nigerian remittance startup processing ~₦3 billion in monthly transaction volume. Today, pricing is done by mirroring the general market rate — ignoring that spreads are largely driven by the parallel (black) market rate, which moves intraday. This lag causes:
+**Due** is modelled as a Nigerian remittance startup processing ~₦3 billion in monthly transaction volume. Today, pricing is done by mirroring the general market rate — ignoring that spreads are largely driven by the parallel (black) market rate, which moves intraday. This lag causes:
 
 - **Suppressed margin** from suboptimal spread management (estimated 3–5% of gross margin)
 - **Customer churn** as users switch to competitors with tighter, more responsive pricing
@@ -59,7 +61,7 @@ Transaction status breakdown, failure trend, and success rate by corridor —
 the "what is happening today" view.
 
 ### Pricing
-![Pricing dashboard](docs/images/pricings   .png)
+![Pricing dashboard](docs/images/pricings.png)
 
 Official (CBN) against parallel market rates by corridor, with computed
 absolute and percentage spread. USD trades at roughly a 4% premium on the
@@ -123,9 +125,9 @@ Infrastructure provisioned in GCP project `due-fx-analytics`, region `us-central
 ├── airflow/            # DAGs and plugins
 ├── dbt/                # dbt project (staging + marts)
 ├── data-generator/     # Postgres transaction simulator
-├── infra/              # Terraform (added in later phase)
+├── infra/              # Reserved for Terraform (not included yet)
 ├── scripts/            # Utility scripts
-├── tests/              # Integration and pipeline tests
+├── tests/              # Placeholder (dbt tests live in dbt/due_fx)
 └── .github/workflows/  # CI/CD pipelines
 ```
 
@@ -133,7 +135,7 @@ Infrastructure provisioned in GCP project `due-fx-analytics`, region `us-central
 
 ## Build Roadmap
 
-This is an 11-day build. Progress is tracked below.
+This was an 11-day build. Every stage is complete.
 
 | Day | Focus | Status |
 |---|---|---|
@@ -153,9 +155,9 @@ This is an 11-day build. Progress is tracked below.
 
 ## Setup
 
-*Full setup instructions are added as each component is built. The platform is not yet runnable end-to-end.*
+Start the PostgreSQL stack first, because it owns the Docker network the others use. The [runbook](docs/runbook.md) covers start order, common failures and rebuilding the warehouse.
 
-**Prerequisites (for when it is):**
+**Prerequisites:**
 - Python 3.11+
 - Docker (for local Airflow)
 - GCP project with BigQuery, GCS, and Secret Manager enabled
@@ -166,7 +168,7 @@ This is an 11-day build. Progress is tracked below.
 
 ## Cost Target
 
-Infrastructure budget: **< $50 / month** using GCP free tier + minimal chargeable resources. A detailed cost breakdown will be published at project completion.
+Infrastructure budget: **< $50 / month** using GCP free tier + minimal chargeable resources.
 
 ---
 
@@ -177,7 +179,7 @@ Infrastructure budget: **< $50 / month** using GCP free tier + minimal chargeabl
 | [Project Charter](docs/project-charter.md) | Business context, scope, personas, SLAs, success criteria |
 | Architecture | [Architecture](docs/architecture.md) |
 | Data Model | [Data Model](docs/data-model.md) |
-| Runbook | *Added on day 11* |
+| Runbook | [Runbook](docs/runbook.md) |
 
 ---
 
@@ -190,4 +192,4 @@ MIT — see [LICENSE](LICENSE)
 ## Author
 
 **Chinedum Sunday**
-Pro. Data Engineer · [chinedumsunday5@gmail.com](mailto:chinedumsunday5@gmail.com)
+Data Engineer · [chinedumsunday5@gmail.com](mailto:chinedumsunday5@gmail.com)
