@@ -172,6 +172,15 @@ Infrastructure budget: **< $50 / month** using GCP free tier + minimal chargeabl
 
 ---
 
+## Known limitations
+
+- **Missed extraction windows are not backfilled.** 1,335 of 100,640 transaction IDs (1.3%) are absent from the 16 September 2026 build. The pattern is consistent with missed windows, but the run logs haven't been checked.
+- **A rebuild now would empty the fact tables.** Raw files are the only input to a dbt rebuild and are no longer available, so rebuilding now would empty the fact tables.
+- **`dim_date` starts in 2025.** 16,902 older CBN rates have no matching date, and no test covers this.
+- **Planned fixes:** resume from the last successful watermark, reconcile source and warehouse counts, keep raw files longer, and extend and test `dim_date`.
+
+---
+
 ## Project Documentation
 
 | Document | Description |
