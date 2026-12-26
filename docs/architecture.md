@@ -1,7 +1,7 @@
 # Architecture — Due FX Analytics Platform
 
 ## 1. Overview
-The Due FX Analytics Platform is a daily-batch data system for a Nigerian remittance startup, built on Google Cloud Platform under a $50/month budget. it ingests official CBN rates, intraday parallel market data, and internal transaction logs into a centralized BigQuery warehouse. By refreshing parallel market rates every two hours, the platform gives the Director of Pricing, the Head of Operations, and the CEO a single place where they can see how Due's pricing compares to the market - replacing  the daily guesswork they currently rely on.
+The Due FX Analytics Platform is a daily-batch data system for a simulated Nigerian remittance startup, built on Google Cloud Platform under a $50/month budget. it ingests official CBN rates, intraday parallel market data, and internal transaction logs into a centralized BigQuery warehouse. By refreshing parallel market rates every two hours, the platform gives the Director of Pricing, the Head of Operations, and the CEO a single place where they can see how Due's pricing compares to the market - replacing  the daily guesswork they currently rely on.
 
 ## 2. Architecture Diagram
 

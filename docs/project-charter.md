@@ -1,5 +1,7 @@
 # Project Charter: Due Data Platform
 
+> **Note:** Due is a simulated company built for this portfolio project. The company, the people named here and the business figures are fictional.
+
 ## Company Overview
 
 **Due** is a Nigerian remittance startup opening up the Nigerian market to the world and vice versa, by allowing Nigerians access to global currencies. Due is a 6-month-old, angel investor-stage startup processing approximately **3 billion naira** in monthly transaction volume.
